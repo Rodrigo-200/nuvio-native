@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-24.04' && 'sengi-basic-2-ubuntu-2404' || matrix.os }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
@@ -59,7 +59,7 @@ jobs:
             composeApp/src/desktopMain/native/macos/player_bridge.mm -o "$RUNNER_TEMP/player_bridge.o"
 
   desktop-diagnostics:
-    runs-on: windows-2022
+    runs-on: avrea-windows-2025-2-vcpu
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
@@ -76,6 +76,9 @@ jobs:
           "WEBVIEW2_ROOT=$env:RUNNER_TEMP/nuget/Microsoft.Web.WebView2.1.0.4078.44" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
       - name: Build Windows native bridge and test diagnostics and player lifecycle
         shell: pwsh
+        env:
+          # MSVC 14.51+ treats the C++/WinRT coroutine deprecation as an error.
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: >-
           ./gradlew.bat :composeApp:desktopTest
           "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT"
