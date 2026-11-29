@@ -76,6 +76,9 @@ jobs:
           "WEBVIEW2_ROOT=$env:RUNNER_TEMP/nuget/Microsoft.Web.WebView2.1.0.4078.44" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
       - name: Build Windows native bridge and test diagnostics and player lifecycle
         shell: pwsh
+        env:
+          # MSVC 14.51+ treats the C++/WinRT coroutine deprecation as an error.
+          CL: /D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS
         run: >-
           ./gradlew.bat :composeApp:desktopTest
           "-Pnuvio.webview2.dir=$env:WEBVIEW2_ROOT"
