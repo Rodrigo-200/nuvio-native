@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   source-and-history:
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     steps:
       - uses: actions/checkout@v6
         with:

@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   desktop-auth:
-    runs-on: windows-2022
+    runs-on: avrea-windows-2025-2-vcpu
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6

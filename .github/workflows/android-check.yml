@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   android:
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -65,7 +65,7 @@ jobs:
 
   tv-debug:
     # Keep the large debug APK packaging isolated from release R8/ZIP packaging.
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
@@ -105,7 +105,7 @@ jobs:
     # This gate mirrors production's optimized TV build, on a fresh runner.
     # A combined debug+release build intermittently stalled in packageRelease
     # until the shared 40-minute timeout and skipped the TV emulator check.
-    runs-on: ubuntu-latest
+    runs-on: sengi-basic-2-ubuntu-2404
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
